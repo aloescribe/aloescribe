@@ -60,6 +60,9 @@
     padding: 0.7rem 1.35rem; border-radius: 10px; font: inherit; font-weight: 600;
   }
   .btn:disabled { opacity: 0.6; cursor: default; }
+  .btn.ghost { background: transparent; color: var(--green-dark); border: 1.5px solid var(--green); padding: 0.55rem 1.1rem; }
+  .btn.ghost:hover { text-decoration: none; background: var(--paper); }
+  .dl { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.6rem 0 0.3rem; }
   .caption { color: var(--caption); font-size: 0.88rem; }
   .err { color: var(--red); font-size: 0.95rem; }
   .result { margin-top: 2rem; display: none; }
@@ -85,8 +88,8 @@
 </header>
 <main>
   <div class="wrap">
-    <h1>Get your license</h1>
-    <p class="lede">Bought a license? It shows up on this page right after checkout. Have a code? Enter it below. Either way you get a license to paste into Aloe Scribe, which checks it on your computer and never goes online for it.</p>
+    <h1 id="title">Get your license</h1>
+    <p class="lede" id="lede">Bought a license? It shows up on this page right after checkout. Have a code? Enter it below. Either way you get a license to paste into Aloe Scribe, which checks it on your computer and never goes online for it.</p>
 
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="tabStore" aria-selected="true">I bought a license</button>
@@ -109,7 +112,7 @@
 
     <form id="codeForm" hidden>
       <label>Code
-        <input id="code" autocomplete="off" spellcheck="false" placeholder="FRIEND-XXXXXX">
+        <input id="code" autocomplete="off" spellcheck="false" placeholder="ALOE-XXXXXX">
       </label>
       <label>Your name, as the license should show it
         <input id="name" autocomplete="name">
@@ -128,16 +131,24 @@
       <textarea id="block" readonly></textarea>
       <button class="btn" id="copy" type="button">Copy</button>
       <ol class="steps">
-        <li>In Aloe Scribe, open Settings.</li>
-        <li>Under License, choose Add license.</li>
+        <li>Open Aloe Scribe. If it isn&rsquo;t on this computer yet, download it and install it first.
+          <div class="dl">
+            <a class="btn ghost" id="dlMac" href="index.html#download">Download for Mac</a>
+            <a class="btn ghost" id="dlWin" href="index.html#download">Download for Windows</a>
+          </div>
+          <span class="caption">Mac with Apple Silicon, or Windows 10 and 11.</span>
+        </li>
+        <li>In Settings, under License, choose Add license.</li>
         <li>Paste it and choose Add.</li>
       </ol>
       <p class="caption" id="updates" style="margin-top: 1rem;" hidden></p>
+      <p class="caption" id="notrial" hidden>There is no trial with this license. Add it before your first meeting and every feature is on from the start, for good.</p>
       <p class="caption" id="mailed" hidden></p>
       <p class="caption">No License section in Settings? Your copy is from before version 1.4, which comes out December 1, and every feature already works on it. Add the license once you update.</p>
       <p class="caption">The same license works on your Mac and your Windows PC. Keep a copy with your receipt.</p>
     </div>
   </div>
+  <p class="caption" style="margin-top: 1.6rem;">Aloe Scribe LLC · 1630 Welton St PMB 70154, Denver, CO 80202 · License help at <a href="mailto:support@aloescribe.ai">support@aloescribe.ai</a></p>
 </main>
 <script>
 (function () {
@@ -154,7 +165,20 @@
   $("tabStore").onclick = function () { show("store"); };
   $("tabCode").onclick = function () { show("code"); };
   var q = new URLSearchParams(location.search);
-  if (q.get("code")) { show("code"); $("code").value = q.get("code"); }
+  // A free link (?code=...) only needs the code form, and says what the
+  // code gives: the full app for good, with no trial.
+  if (q.get("code")) {
+    show("code"); $("code").value = q.get("code");
+    document.querySelector(".tabs").hidden = true;
+    $("title").textContent = "Aloe Scribe, free for good";
+    $("lede").textContent = "This link gives you Aloe Scribe with every feature and every update, for good. There is no trial and no account. Enter your name and email to get your license, then add it to the app.";
+  }
+
+  // The download buttons follow the release feed, like the home page.
+  fetch("version.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (v) {
+    if (v.mac && v.mac.url) $("dlMac").href = v.mac.download || v.mac.url;
+    if (v.windows && v.windows.url) $("dlWin").href = v.windows.download || v.windows.url;
+  }).catch(function () {});
 
   function post(body) {
     return fetch(URL_, {
@@ -175,8 +199,10 @@
       } else if (until) {
         $("updates").textContent = "It includes every update released through " +
           until.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) +
-          ". Those versions stay yours after that date.";
+          ". After that date every version you have keeps working, and another year of updates is $19.99 if you want it.";
       }
+      // A free code's license never expires, and it skips the trial.
+      $("notrial").hidden = !(d.updates_until && d.updates_until >= "9999");
       $("mailed").hidden = !d.mailed_to;
       if (d.mailed_to) $("mailed").textContent = "A copy is also in your email at " + d.mailed_to + ".";
       $("result").style.display = "block";
