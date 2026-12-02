@@ -6,9 +6,9 @@
     "sha256": "dd3c7620f2d783c391e909862f7080ae8584b8b7a6edbfb7ae18a2244208487f"
   },
   "mac": {
-    "version": "1.4.0",
-    "url": "https://github.com/aloescribe/aloescribe/releases/download/mac-v1.4.0/AloeScribe-1.4.0-update.dmg",
-    "download": "https://github.com/aloescribe/aloescribe/releases/download/mac-v1.4.0/AloeScribe-1.4.0.dmg",
-    "sha256": "856dae2f9ad5fab490d7491fafa1105025883da403ee71ccd276e8fd56169261"
+    "version": "1.4.1",
+    "url": "https://github.com/aloescribe/aloescribe/releases/download/mac-v1.4.1/AloeScribe-1.4.1-update.dmg",
+    "download": "https://github.com/aloescribe/aloescribe/releases/download/mac-v1.4.1/AloeScribe-1.4.1.dmg",
+    "sha256": "7c3780c9fa9c66165f29d9998708cd0e4bfcc69e13b3f0d66d8251b3dd8e1275"
   }
 }
