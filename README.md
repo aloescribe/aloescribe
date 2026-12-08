@@ -36,8 +36,8 @@ install.
 ### Connect
 
 1. Download and install Aloe Scribe from [aloescribe.ai](https://aloescribe.ai) and record a meeting or two.
-2. Open Settings, then AI apps.
-3. Click Connect for Claude Code or Claude Desktop. For Copilot in VS Code, Cursor or another MCP client, click Copy setup and paste it into that app's MCP settings.
+2. Open Settings and find AI apps (MCP Server).
+3. Click Connect Claude Code. For Claude Desktop, Copilot in VS Code, Cursor or another MCP client, click Copy setup and paste it into that app's MCP settings.
 
 Copy setup gives the command for your own install. By hand, the entry
 looks like this.
