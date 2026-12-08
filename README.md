@@ -69,8 +69,9 @@ Windows, with the default install folder:
 ```
 
 If the AI app uses a cloud model, that model sees the passages it asked
-for. Your audio and the rest of your notes stay on the computer. More at
-[aloescribe.ai/ai-meeting-notes-mcp](https://aloescribe.ai/ai-meeting-notes-mcp.html).
+for. Your audio and the rest of your notes stay on the computer. To keep
+everything local, use Ask notes inside Aloe Scribe, where a model on your
+computer writes the answer.
 
 ## Models hosted here
 
