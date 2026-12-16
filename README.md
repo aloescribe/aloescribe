@@ -16,6 +16,63 @@ internet. Aloe Scribe never does.
 
 Security policy and vulnerability reporting: [aloescribe.ai/security](https://aloescribe.ai/security.html)
 
+## MCP server for your meeting notes
+
+Aloe Scribe is also a local MCP server. Claude Code, Claude Desktop,
+Copilot in VS Code and Cursor can search every meeting you have recorded.
+The search runs on your computer and hands the AI app only the passages
+that answer its question. The server is read only, needs no login and
+talks over stdio. It ships inside the app, so there is nothing else to
+install.
+
+| Tool | What it returns |
+|---|---|
+| `search_notes` | Keyword and meaning search across every meeting, with cited excerpts |
+| `list_meetings` | Meetings by person, topic and date |
+| `list_action_items` | Action items for a date range |
+| `get_note` | A note's header and summary |
+| `get_transcript` | What was said, from a timestamp on |
+
+### Connect
+
+1. Download and install Aloe Scribe from [aloescribe.ai](https://aloescribe.ai) and record a meeting or two.
+2. Open Settings and find AI apps (MCP Server).
+3. Click Connect Claude Code. For Claude Desktop, Copilot in VS Code, Cursor or another MCP client, click Copy setup and paste it into that app's MCP settings.
+
+Copy setup gives the command for your own install. By hand, the entry
+looks like this.
+
+macOS:
+
+```json
+{
+  "mcpServers": {
+    "aloe-scribe": {
+      "command": "/Applications/Aloe Scribe.app/Contents/MacOS/Aloe Scribe",
+      "args": ["--mcp"]
+    }
+  }
+}
+```
+
+Windows, with the default install folder:
+
+```json
+{
+  "mcpServers": {
+    "aloe-scribe": {
+      "command": "C:\\Users\\YOU\\AppData\\Local\\Programs\\Aloe Scribe\\Aloe Scribe.exe",
+      "args": ["--mcp"]
+    }
+  }
+}
+```
+
+If the AI app uses a cloud model, that model sees the passages it asked
+for. Your audio and the rest of your notes stay on the computer. To keep
+everything local, use Ask notes inside Aloe Scribe, where a model on your
+computer writes the answer.
+
 ## Models hosted here
 
 The app's one-time setup downloads these from the `model-*` releases with
