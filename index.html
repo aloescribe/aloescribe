@@ -378,6 +378,27 @@
   .nb-copy { display: grid; gap: .8rem; align-content: start; min-width: 0; }
   .nb-copy h3 + p { margin-bottom: .8rem; }
   @media (min-width: 980px) { .nb-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); align-items: center; gap: 3.5rem; } }
+
+  /* A month in: the filed folder, one screen per tab. Without script
+     every panel shows, one under the other. */
+  .ftabs { display: none; gap: .4rem; margin-top: clamp(1.75rem, 4vw, 2.5rem); overflow-x: auto; padding-bottom: .25rem; }
+  .tabbed .ftabs { display: flex; }
+  .ftabs button {
+    flex: none; font: inherit; font-size: .95rem; font-weight: 600; color: var(--body);
+    background: transparent; border: 1px solid var(--line); border-radius: 999px;
+    padding: .45rem 1rem; cursor: pointer;
+  }
+  .ftabs button:hover { color: var(--green); border-color: var(--green); }
+  .ftabs button[aria-selected="true"] { background: var(--green-wash); color: var(--green-strong); border-color: transparent; }
+  .fpanes { display: grid; gap: 3rem; margin-top: clamp(1.5rem, 3vw, 2rem); }
+  .tabbed .fpanes { gap: 0; }
+  .tabbed .fpane[hidden] { display: none; }
+  .fpane { display: grid; gap: 1.5rem; }
+  .fpane-copy { display: grid; gap: .5rem; max-width: 44rem; }
+  .fpane-copy h3 { font-size: 1.3rem; }
+  @media (min-width: 980px) {
+    .fpane-copy { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr); gap: 2.5rem; max-width: none; align-items: baseline; }
+  }
   /* Two columns of copy and a screen */
   .pair { display: grid; gap: 2.5rem; }
   @media (min-width: 900px) { .pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 4rem; } }
@@ -467,6 +488,80 @@
         <div class="fact"><strong>Filed for you</strong><p>Each call is tagged from your own list and filed under its client, or marked internal. Everyone on it gets a contact page.</p></div>
         <div class="fact"><strong>Followed up</strong><p>Every action item becomes a task with an owner, on one board across all your meetings.</p></div>
         <div class="fact"><strong>Yours to search</strong><p>Every note in the folder you already keep, Word and PDF files too, found by meaning in a moment. Claude, Copilot or Cursor can search it too, through the built-in MCP server.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="filed" class="ruled">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">A month in</p>
+        <h2>Fifteen calls later, nothing sorted by hand.</h2>
+        <p>This is a made-up roastery's notes folder after fifteen calls, most of them with its four clients. Aloe Scribe filed each client call under its client, made a contact page for everyone on them and turned 40 action items into notes on one board. Every screen here is Aloe Notebook, built into the app, open on that folder.</p>
+      </div>
+      <div class="ftabs" role="tablist" aria-label="The filed notes folder">
+        <button type="button" role="tab" id="ft-board" aria-controls="fp-board" aria-selected="true">Action items</button>
+        <button type="button" role="tab" id="ft-call" aria-controls="fp-call" aria-selected="false" tabindex="-1">Filed calls</button>
+        <button type="button" role="tab" id="ft-contact" aria-controls="fp-contact" aria-selected="false" tabindex="-1">Contacts</button>
+        <button type="button" role="tab" id="ft-client" aria-controls="fp-client" aria-selected="false" tabindex="-1">Clients</button>
+        <button type="button" role="tab" id="ft-search" aria-controls="fp-search" aria-selected="false" tabindex="-1">Search</button>
+      </div>
+      <div class="fpanes">
+        <div class="fpane" id="fp-board" role="tabpanel" aria-labelledby="ft-board">
+          <div class="fpane-copy">
+            <h3>Every action item on one board</h3>
+            <p>Each action item from a call becomes its own note with an owner, the client and a due date. Group the board by status or by owner, drag a card to a new column, or tick it done right on the board.</p>
+          </div>
+          <div class="win shot">
+            <div class="win-bar"><i></i><i></i><i></i><span>Action items</span></div>
+            <img class="l" src="assets/app/light-filed-board.webp" width="1960" height="1225" alt="The open action items board in Notebook, in To do, In progress and Waiting columns. Each card has its owner, its client and a due date, from calls with three different clients." loading="lazy">
+            <img class="d" src="assets/app/dark-filed-board.webp" width="1960" height="1225" alt="" aria-hidden="true" loading="lazy">
+          </div>
+        </div>
+        <div class="fpane" id="fp-call" role="tabpanel" aria-labelledby="ft-call">
+          <div class="fpane-copy">
+            <h3>Each call files itself</h3>
+            <p>The finished note carries its client, the people on it and tags from your own list. When the client is clear, Aloe Scribe files the call without a click. When it isn't, Needs filing suggests one and says why.</p>
+          </div>
+          <div class="win shot">
+            <div class="win-bar"><i></i><i></i><i></i><span>Northside holiday promo</span></div>
+            <img class="l" src="assets/app/light-filed-call.webp" width="1960" height="1225" alt="A filed call in Notebook. Under the title are the client, Northside Market, the two people on the call and three tags. Each action item shows its owner and status." loading="lazy">
+            <img class="d" src="assets/app/dark-filed-call.webp" width="1960" height="1225" alt="" aria-hidden="true" loading="lazy">
+          </div>
+        </div>
+        <div class="fpane" id="fp-contact" role="tabpanel" aria-labelledby="ft-contact">
+          <div class="fpane-copy">
+            <h3>A page for everyone you meet</h3>
+            <p>Each new name on a call gets a contact page in your Contacts folder. It lists every meeting with that person and what they still have open, next to anything you write about them.</p>
+          </div>
+          <div class="win shot">
+            <div class="win-bar"><i></i><i></i><i></i><span>Ana Ruiz</span></div>
+            <img class="l" src="assets/app/light-filed-contact.webp" width="1960" height="1225" alt="The contact page for Ana Ruiz, a coffee and tea buyer at Northside Market, with her open action item and the three meetings she was in." loading="lazy">
+            <img class="d" src="assets/app/dark-filed-contact.webp" width="1960" height="1225" alt="" aria-hidden="true" loading="lazy">
+          </div>
+        </div>
+        <div class="fpane" id="fp-client" role="tabpanel" aria-labelledby="ft-client">
+          <div class="fpane-copy">
+            <h3>Every client in one view</h3>
+            <p>The account map shows a client's calls, the people you met there and how they connect, the tags that keep coming up and each person's open action items.</p>
+          </div>
+          <div class="win shot">
+            <div class="win-bar"><i></i><i></i><i></i><span>Lantern Coffee Bars</span></div>
+            <img class="l" src="assets/app/light-filed-client.webp" width="1960" height="1225" alt="The account map for Lantern Coffee Bars. Three calls, six people met, three open action items, a map of who was on calls together and the tags those calls share." loading="lazy">
+            <img class="d" src="assets/app/dark-filed-client.webp" width="1960" height="1225" alt="" aria-hidden="true" loading="lazy">
+          </div>
+        </div>
+        <div class="fpane" id="fp-search" role="tabpanel" aria-labelledby="ft-search">
+          <div class="fpane-copy">
+            <h3>Find it by what it means</h3>
+            <p>Search reads every note, transcript, Word file and PDF in your notes folder, on your computer. This question shares no words with the answer, and the grocery chain's promo plan still comes first.</p>
+          </div>
+          <div class="win shot">
+            <div class="win-bar"><i></i><i></i><i></i><span>Search</span></div>
+            <img class="l" src="assets/app/light-filed-search.webp" width="1960" height="1225" alt="Notebook search for when does the grocery discount start. The first result is a PDF promo plan from the client's folder, found by meaning, followed by the client page and two calls." loading="lazy">
+            <img class="d" src="assets/app/dark-filed-search.webp" width="1960" height="1225" alt="" aria-hidden="true" loading="lazy">
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1045,6 +1140,34 @@ if ('IntersectionObserver' in window) {
   if (walkGrid) walkGrid.classList.add('phone-stage');
 }
 follow(all('#walk .step'), all('#walk .stage-shot'), '-64% 0px -32% 0px');
+
+// A month in: one screen at a time, picked by its tab. Arrow keys move
+// between tabs. Without script every screen shows.
+(function () {
+  var box = document.getElementById('filed');
+  if (!box) return;
+  var tabs = all('#filed [role="tab"]');
+  function pick(t, focus) {
+    tabs.forEach(function (x) {
+      var on = x === t;
+      x.setAttribute('aria-selected', on ? 'true' : 'false');
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) t.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { pick(t); });
+    t.addEventListener('keydown', function (e) {
+      var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -2;
+      if (j === -2) return;
+      e.preventDefault();
+      pick(tabs[(j + tabs.length) % tabs.length], true);
+    });
+  });
+  box.classList.add('tabbed');
+  pick(tabs[0]);
+})();
 
 // On a phone the single screens rise in as they scroll into view.
 (function () {
