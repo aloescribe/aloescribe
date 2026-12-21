@@ -77,7 +77,9 @@
     color-scheme: dark;
   }
 
-  /* Light screenshots in the light theme, dark ones in the dark theme. */
+  /* Light screenshots in the light theme, dark ones in the dark theme.
+     Both carry the same alt text. The hidden one is display: none, which
+     also keeps it from screen readers, so only the shown one is read. */
   .shot .d { display: none; }
   @media (prefers-color-scheme: dark) {
     html:not([data-theme="light"]) .shot .l { display: none; }
@@ -478,7 +480,7 @@
           <div class="win shot">
             <div class="win-bar"><i></i><i></i><i></i><span>Aloe Scribe</span></div>
             <img class="l" src="assets/app/light-recording.webp" width="1960" height="1120" alt="Aloe Scribe recording a supplier review. Speaker buttons for Jordan Hale and Sam Rivera on the left, the live transcript, timer and Mic and Call level bars on the right.">
-            <img class="d" src="assets/app/dark-recording.webp" width="1960" height="1120" alt="" aria-hidden="true">
+            <img class="d" src="assets/app/dark-recording.webp" width="1960" height="1120" alt="Aloe Scribe recording a supplier review. Speaker buttons for Jordan Hale and Sam Rivera on the left, the live transcript, timer and Mic and Call level bars on the right.">
           </div>
           <p class="hero-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2.5 19h19"/></svg><span><b>Transcription happens on your machine.</b> It works with the Wi-Fi off.</span></p>
         </div>
@@ -515,7 +517,7 @@
           <div class="win shot">
             <div class="win-bar"><i></i><i></i><i></i><span>Action items</span></div>
             <img class="l" src="assets/app/light-filed-board.webp" width="1960" height="1225" alt="The open action items board in Notebook, in To do, In progress and Waiting columns. Each card has its owner, its client and a due date, from calls with three different clients." loading="lazy">
-            <img class="d" src="assets/app/dark-filed-board.webp" width="1960" height="1225" alt="" aria-hidden="true" loading="lazy">
+            <img class="d" src="assets/app/dark-filed-board.webp" width="1960" height="1225" alt="The open action items board in Notebook, in To do, In progress and Waiting columns. Each card has its owner, its client and a due date, from calls with three different clients." loading="lazy">
           </div>
         </div>
         <div class="fpane" id="fp-call" role="tabpanel" aria-labelledby="ft-call">
@@ -526,7 +528,7 @@
           <div class="win shot">
             <div class="win-bar"><i></i><i></i><i></i><span>Northside holiday promo</span></div>
             <img class="l" src="assets/app/light-filed-call.webp" width="1960" height="1225" alt="A filed call in Notebook. Under the title are the client, Northside Market, the two people on the call and three tags. Each action item shows its owner and status." loading="lazy">
-            <img class="d" src="assets/app/dark-filed-call.webp" width="1960" height="1225" alt="" aria-hidden="true" loading="lazy">
+            <img class="d" src="assets/app/dark-filed-call.webp" width="1960" height="1225" alt="A filed call in Notebook. Under the title are the client, Northside Market, the two people on the call and three tags. Each action item shows its owner and status." loading="lazy">
           </div>
         </div>
         <div class="fpane" id="fp-contact" role="tabpanel" aria-labelledby="ft-contact">
@@ -537,7 +539,7 @@
           <div class="win shot">
             <div class="win-bar"><i></i><i></i><i></i><span>Ana Ruiz</span></div>
             <img class="l" src="assets/app/light-filed-contact.webp" width="1960" height="1225" alt="The contact page for Ana Ruiz, a coffee and tea buyer at Northside Market, with her open action item and the three meetings she was in." loading="lazy">
-            <img class="d" src="assets/app/dark-filed-contact.webp" width="1960" height="1225" alt="" aria-hidden="true" loading="lazy">
+            <img class="d" src="assets/app/dark-filed-contact.webp" width="1960" height="1225" alt="The contact page for Ana Ruiz, a coffee and tea buyer at Northside Market, with her open action item and the three meetings she was in." loading="lazy">
           </div>
         </div>
         <div class="fpane" id="fp-client" role="tabpanel" aria-labelledby="ft-client">
@@ -548,7 +550,7 @@
           <div class="win shot">
             <div class="win-bar"><i></i><i></i><i></i><span>Lantern Coffee Bars</span></div>
             <img class="l" src="assets/app/light-filed-client.webp" width="1960" height="1225" alt="The account map for Lantern Coffee Bars. Three calls, six people met, three open action items, a map of who was on calls together and the tags those calls share." loading="lazy">
-            <img class="d" src="assets/app/dark-filed-client.webp" width="1960" height="1225" alt="" aria-hidden="true" loading="lazy">
+            <img class="d" src="assets/app/dark-filed-client.webp" width="1960" height="1225" alt="The account map for Lantern Coffee Bars. Three calls, six people met, three open action items, a map of who was on calls together and the tags those calls share." loading="lazy">
           </div>
         </div>
         <div class="fpane" id="fp-search" role="tabpanel" aria-labelledby="ft-search">
@@ -559,7 +561,7 @@
           <div class="win shot">
             <div class="win-bar"><i></i><i></i><i></i><span>Search</span></div>
             <img class="l" src="assets/app/light-filed-search.webp" width="1960" height="1225" alt="Notebook search for when does the grocery discount start. The first result is a PDF promo plan from the client's folder, found by meaning, followed by the client page and two calls." loading="lazy">
-            <img class="d" src="assets/app/dark-filed-search.webp" width="1960" height="1225" alt="" aria-hidden="true" loading="lazy">
+            <img class="d" src="assets/app/dark-filed-search.webp" width="1960" height="1225" alt="Notebook search for when does the grocery discount start. The first result is a PDF promo plan from the client's folder, found by meaning, followed by the client page and two calls." loading="lazy">
           </div>
         </div>
       </div>
@@ -586,7 +588,7 @@
             <div class="win shot inline-shot">
               <div class="win-bar"><i></i><i></i><i></i><span>Roast supplier QBR</span></div>
               <img class="l" src="assets/app/light-recording.webp" width="1960" height="1120" alt="The meeting page while recording, with the live transcript and level bars." loading="lazy">
-              <img class="d" src="assets/app/dark-recording.webp" width="1960" height="1120" alt="" aria-hidden="true" loading="lazy">
+              <img class="d" src="assets/app/dark-recording.webp" width="1960" height="1120" alt="The meeting page while recording, with the live transcript and level bars." loading="lazy">
             </div>
           </article>
 
@@ -601,7 +603,7 @@
             <div class="win shot inline-shot">
               <div class="win-bar"><i></i><i></i><i></i><span>Roast supplier QBR</span></div>
               <img class="l" src="assets/app/light-final-note.webp" width="1960" height="1836" alt="The finished note with its header, summary, decisions, action items and open questions, and the notes typed during the call as a list at the end." loading="lazy">
-              <img class="d" src="assets/app/dark-final-note.webp" width="1960" height="1836" alt="" aria-hidden="true" loading="lazy">
+              <img class="d" src="assets/app/dark-final-note.webp" width="1960" height="1836" alt="The finished note with its header, summary, decisions, action items and open questions, and the notes typed during the call as a list at the end." loading="lazy">
             </div>
           </article>
 
@@ -615,7 +617,7 @@
             <div class="win shot inline-shot">
               <div class="win-bar"><i></i><i></i><i></i><span>Ask your notes</span></div>
               <img class="l" src="assets/app/light-ask-followup.webp" width="1960" height="1360" alt="Ask notes with eight quoted sources from meetings, a contact page and a deal note, then a two-line email to Sam drafted on request." loading="lazy">
-              <img class="d" src="assets/app/dark-ask-followup.webp" width="1960" height="1360" alt="" aria-hidden="true" loading="lazy">
+              <img class="d" src="assets/app/dark-ask-followup.webp" width="1960" height="1360" alt="Ask notes with eight quoted sources from meetings, a contact page and a deal note, then a two-line email to Sam drafted on request." loading="lazy">
             </div>
           </article>
         </div>
@@ -732,8 +734,8 @@
             </div>
             <div class="fpanel" style="--r: 1.274">
               <div class="cap-stack">
-                <div class="win shot"><div class="win-bar"><i></i><i></i><i></i><span>roast-supplier-qbr-11-03-2026</span></div><img class="l" src="assets/app/light-obsidian-note.webp" width="1440" height="1130" alt="The supplier review open in Obsidian. The header shows as properties, with the client and attendees as links." loading="lazy"><img class="d" src="assets/app/dark-obsidian-note.webp" width="1440" height="1130" alt="" aria-hidden="true" loading="lazy"></div>
-                <div class="win shot cap-card"><div class="win-bar"><i></i><i></i><i></i><span>Jordan Hale</span></div><img class="l" src="assets/app/light-obsidian-jordan.webp" width="594" height="662" alt="Jordan Hale's page in Obsidian. Backlinks lists four meetings under Linked mentions, each from its attendees line." loading="lazy"><img class="d" src="assets/app/dark-obsidian-jordan.webp" width="594" height="662" alt="" aria-hidden="true" loading="lazy"></div>
+                <div class="win shot"><div class="win-bar"><i></i><i></i><i></i><span>roast-supplier-qbr-11-03-2026</span></div><img class="l" src="assets/app/light-obsidian-note.webp" width="1440" height="1130" alt="The supplier review open in Obsidian. The header shows as properties, with the client and attendees as links." loading="lazy"><img class="d" src="assets/app/dark-obsidian-note.webp" width="1440" height="1130" alt="The supplier review open in Obsidian. The header shows as properties, with the client and attendees as links." loading="lazy"></div>
+                <div class="win shot cap-card"><div class="win-bar"><i></i><i></i><i></i><span>Jordan Hale</span></div><img class="l" src="assets/app/light-obsidian-jordan.webp" width="594" height="662" alt="Jordan Hale's page in Obsidian. Backlinks lists four meetings under Linked mentions, each from its attendees line." loading="lazy"><img class="d" src="assets/app/dark-obsidian-jordan.webp" width="594" height="662" alt="Jordan Hale's page in Obsidian. Backlinks lists four meetings under Linked mentions, each from its attendees line." loading="lazy"></div>
               </div>
             </div>
           </article>
@@ -746,7 +748,7 @@
               <p>Your notes folder stays the original. Re-import a note when it changes.</p>
             </div>
             <div class="fpanel" style="--r: 1.477">
-              <div class="win shot"><div class="win-bar"><i></i><i></i><i></i><span>Notes</span></div><img class="l" src="assets/app/light-notes-qbr.webp" width="1270" height="860" alt="The supplier review imported into Apple Notes, with its headings and lists as rich text and the action items as checkboxes." loading="lazy"><img class="d" src="assets/app/dark-notes-qbr.webp" width="1270" height="860" alt="" aria-hidden="true" loading="lazy"></div>
+              <div class="win shot"><div class="win-bar"><i></i><i></i><i></i><span>Notes</span></div><img class="l" src="assets/app/light-notes-qbr.webp" width="1270" height="860" alt="The supplier review imported into Apple Notes, with its headings and lists as rich text and the action items as checkboxes." loading="lazy"><img class="d" src="assets/app/dark-notes-qbr.webp" width="1270" height="860" alt="The supplier review imported into Apple Notes, with its headings and lists as rich text and the action items as checkboxes." loading="lazy"></div>
             </div>
           </article>
           <article class="fstep">
@@ -757,7 +759,7 @@
               <p>An imported copy lives on that service under its rules. The original stays in your folder.</p>
             </div>
             <div class="fpanel" style="--r: 1.025">
-              <div class="win shot"><div class="win-bar"><i></i><i></i><i></i><span>Notion</span></div><img class="l" src="assets/app/light-notion-qbr.webp" width="1460" height="1425" alt="The supplier review imported into Notion as a page, with its headings, bullet lists and to-dos." loading="lazy"><img class="d" src="assets/app/dark-notion-qbr.webp" width="1460" height="1425" alt="" aria-hidden="true" loading="lazy"></div>
+              <div class="win shot"><div class="win-bar"><i></i><i></i><i></i><span>Notion</span></div><img class="l" src="assets/app/light-notion-qbr.webp" width="1460" height="1425" alt="The supplier review imported into Notion as a page, with its headings, bullet lists and to-dos." loading="lazy"><img class="d" src="assets/app/dark-notion-qbr.webp" width="1460" height="1425" alt="The supplier review imported into Notion as a page, with its headings, bullet lists and to-dos." loading="lazy"></div>
             </div>
           </article>
         </div>
@@ -778,7 +780,7 @@
       <div class="win shot nb-main">
         <div class="win-bar"><i></i><i></i><i></i><span>Aloe Notes</span></div>
         <img class="l" src="assets/app/light-notebook-note.webp" width="1960" height="1241" alt="Notebook showing the supplier review. Folders on the left by type, the note with its date, client and attendees as links, and its properties and related action items on the right." loading="lazy">
-        <img class="d" src="assets/app/dark-notebook-note.webp" width="1960" height="1241" alt="" aria-hidden="true" loading="lazy">
+        <img class="d" src="assets/app/dark-notebook-note.webp" width="1960" height="1241" alt="Notebook showing the supplier review. Folders on the left by type, the note with its date, client and attendees as links, and its properties and related action items on the right." loading="lazy">
       </div>
       <div class="nb-row">
         <div class="nb-copy">
@@ -790,7 +792,7 @@
         <div class="win shot">
           <div class="win-bar"><i></i><i></i><i></i><span>Action items</span></div>
           <img class="l" src="assets/app/light-notebook-board.webp" width="1760" height="1060" alt="The open action items board in Notebook, in To do, In progress and Waiting columns, each card with its owner, client and due date." loading="lazy">
-          <img class="d" src="assets/app/dark-notebook-board.webp" width="1760" height="1060" alt="" aria-hidden="true" loading="lazy">
+          <img class="d" src="assets/app/dark-notebook-board.webp" width="1760" height="1060" alt="The open action items board in Notebook, in To do, In progress and Waiting columns, each card with its owner, client and due date." loading="lazy">
         </div>
       </div>
       <div class="facts">
@@ -827,7 +829,7 @@
           <div class="win shot">
             <div class="win-bar"><i></i><i></i><i></i><span>Settings</span></div>
             <img class="l" src="assets/app/light-ai-apps.webp" width="1092" height="322" alt="Settings, AI apps (MCP Server), connected to Claude Code, with a Copy setup button for other apps." loading="lazy">
-            <img class="d" src="assets/app/dark-ai-apps.webp" width="1092" height="322" alt="" aria-hidden="true" loading="lazy">
+            <img class="d" src="assets/app/dark-ai-apps.webp" width="1092" height="322" alt="Settings, AI apps (MCP Server), connected to Claude Code, with a Copy setup button for other apps." loading="lazy">
           </div>
         </div>
         <div class="ai">
@@ -838,7 +840,7 @@
           <div class="win shot">
             <div class="win-bar"><i></i><i></i><i></i><span>Summary model</span></div>
             <img class="l" src="assets/app/light-summary-model.webp" width="1040" height="802" alt="The summary model chooser set to a local server at localhost port 11434 running llama3.1:8b, with the built-in Gemma model as the recommended option." loading="lazy">
-            <img class="d" src="assets/app/dark-summary-model.webp" width="1040" height="802" alt="" aria-hidden="true" loading="lazy">
+            <img class="d" src="assets/app/dark-summary-model.webp" width="1040" height="802" alt="The summary model chooser set to a local server at localhost port 11434 running llama3.1:8b, with the built-in Gemma model as the recommended option." loading="lazy">
           </div>
         </div>
       </div>
@@ -885,7 +887,7 @@
       <div class="win shot">
         <div class="win-bar"><i></i><i></i><i></i><span>New note</span></div>
         <img class="l" src="assets/app/light-new-note.webp" width="1960" height="1360" alt="A typed note about a call with the co-op, with tags and a person added." loading="lazy">
-        <img class="d" src="assets/app/dark-new-note.webp" width="1960" height="1360" alt="" aria-hidden="true" loading="lazy">
+        <img class="d" src="assets/app/dark-new-note.webp" width="1960" height="1360" alt="A typed note about a call with the co-op, with tags and a person added." loading="lazy">
       </div>
     </div>
   </section>
