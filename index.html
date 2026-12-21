@@ -189,6 +189,7 @@
   .fact { display: grid; gap: .3rem; min-width: 0; align-content: start; }
   .fact strong { font-family: var(--display); color: var(--ink); font-size: 1.08rem; font-weight: 700; }
   .fact p { font-size: .97rem; }
+  #your-notes .facts { margin-top: clamp(2rem, 4vw, 2.75rem); }
 
   section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
   .ruled { border-top: 1px solid var(--line); }
@@ -465,7 +466,7 @@
       <div class="facts">
         <div class="fact"><strong>Filed for you</strong><p>Each call is tagged from your own list and filed under its client, or marked internal. Everyone on it gets a contact page.</p></div>
         <div class="fact"><strong>Followed up</strong><p>Every action item becomes a task with an owner, on one board across all your meetings.</p></div>
-        <div class="fact"><strong>Yours to search</strong><p>Find any call by meaning in a moment, or let Claude, Copilot or Cursor search them through the built-in MCP server.</p></div>
+        <div class="fact"><strong>Yours to search</strong><p>Every note in the folder you already keep, found by meaning in a moment. Claude, Copilot or Cursor can search it too, through the built-in MCP server.</p></div>
       </div>
     </div>
   </section>
@@ -541,6 +542,21 @@
             <img class="d" src="assets/app/dark-ask-followup.webp" width="1960" height="1360" alt="">
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="your-notes" class="ruled">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">Your notes, all of them</p>
+        <h2>Start with the notes you already have.</h2>
+        <p>Aloe Scribe works on the folder you already keep, so years of notes and your past meetings are searchable on day one, next to every new call.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><strong>Use the folder you keep now</strong><p>Choose the notes folder you already use, an Obsidian vault or any folder of Markdown. Aloe Scribe saves new calls there and reads every note already in it, not only its own.</p></div>
+        <div class="fact"><strong>Searched by meaning, locally</strong><p>It builds a meaning index of the whole folder on your machine, so Ask notes finds the note that answers you even when it uses other words. Only new and changed notes are read again.</p></div>
+        <div class="fact"><strong>Bring your past meetings</strong><p>In Settings, Past meetings, import transcripts and notes from Otter, Teams, Zoom, Granola, Fireflies or Google Meet, as TXT, Word, captions, JSON or a ZIP. Each one becomes a note with its client, people and action items, like a call you recorded.</p></div>
       </div>
     </div>
   </section>
