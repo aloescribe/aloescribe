@@ -10,8 +10,12 @@
      aloescribe.ai/buy, so the store can change without an app release.
      CHECKOUT is the Polar checkout link for the founding license. Polar
      sends buyers on to aloescribe.ai/activate, where their license shows.
-     With CHECKOUT empty, this page takes an email for the founding price
-     instead. -->
+     The same link is in the refresh tag below and on the Buy button in the
+     page, so the checkout opens even where scripts don't run. To stop sales,
+     empty CHECKOUT, delete the refresh tag and point the button at
+     index.html#pricing. With CHECKOUT empty, this page takes an email for
+     the founding price instead. -->
+<meta http-equiv="refresh" content="0; url=https://buy.polar.sh/polar_cl_Gih7JYq7RwTV8YQaO3cwxDVjxvJPlN4fmWLaY29hWhF">
 <script>
   var CHECKOUT = "https://buy.polar.sh/polar_cl_Gih7JYq7RwTV8YQaO3cwxDVjxvJPlN4fmWLaY29hWhF";
   if (CHECKOUT) location.replace(CHECKOUT);
@@ -60,6 +64,11 @@
   }
   button:hover { background: var(--green-strong); }
   button:disabled { opacity: .6; cursor: default; }
+  .buy {
+    display: inline-block; font-weight: 600; padding: .7rem 1.3rem; border-radius: 10px;
+    background: var(--green); color: var(--on-green); text-decoration: none;
+  }
+  .buy:hover { background: var(--green-strong); }
   .caption { color: var(--caption); font-size: .9rem; }
   .fine { margin-top: 1.6rem; }
 </style>
@@ -77,7 +86,12 @@
   </ul>
   <p>Add your license once in Settings, under License, and the app checks it on your computer from then on.</p>
 
-  <div class="card" id="hold">
+  <div class="card" id="checkout">
+    <p><strong>The checkout opens in a moment.</strong> If it doesn't, use the button. Polar takes the payment, and your license shows on the page after.</p>
+    <a class="buy" id="checkout-link" href="https://buy.polar.sh/polar_cl_Gih7JYq7RwTV8YQaO3cwxDVjxvJPlN4fmWLaY29hWhF">Buy the founding license, $29.99</a>
+  </div>
+
+  <div class="card" id="hold" hidden>
     <p><strong>Licenses aren&rsquo;t on sale yet.</strong> Leave your email and we will send you the link with the $29.99 founding price held for you, whenever that is.</p>
     <form id="hold-form">
       <input type="email" id="hold-email" required autocomplete="email" placeholder="you@example.com" aria-label="Email address">
@@ -90,6 +104,11 @@
   <p class="caption">Sold by Aloe Scribe LLC, 1630 Welton St PMB 70154, Denver, CO 80202. Polar takes the payment as our merchant of record.</p>
 </main>
 <script>
+// With no checkout link, show the email form in place of the Buy button.
+if (!CHECKOUT) {
+  document.getElementById('checkout').hidden = true;
+  document.getElementById('hold').hidden = false;
+}
 // Same table and publishable key as the home page sign-up. Row-level
 // security only lets this key insert into signups, so it cannot read the
 // list. source "founding" marks people waiting for the store link.
