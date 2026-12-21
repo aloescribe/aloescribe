@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>try{var t=localStorage.getItem("aloe-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aloe Scribe vs Yogurt. Two local meeting notetakers compared.</title>
+<meta name="description" content="Yogurt is a free, open-source meeting notes app that keeps your meetings inside the app. Aloe Scribe files every call into the notes folder you already use, with clients, people, action items and search across the whole folder. An honest comparison for Mac and Windows.">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="canonical" href="https://aloescribe.ai/vs-yogurt.html">
+<meta property="og:title" content="Aloe Scribe vs Yogurt">
+<meta property="og:description" content="Yogurt is a free, open-source meeting notes app that keeps your meetings inside the app. Aloe Scribe files every call into the notes folder you already use, with clients, people, action items and search across the whole folder. An honest comparison for Mac and Windows.">
+<meta property="og:image" content="https://aloescribe.ai/assets/og-image.png">
+<meta property="og:url" content="https://aloescribe.ai/vs-yogurt.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --green: #2F8F5B;
+    --green-2: #3A8C5A;
+    --green-dark: #256F47;
+    --ink: #2B342E;
+    --body: #4A554D;
+    --caption: #8B948C;
+    --line: #E2E9E4;
+    --paper: #F6FAF7;
+    --white: #FFFFFF;
+  }
+
+  /* Dark theme — the app's own dark palette. An explicit choice via the
+     sun/moon toggle wins; otherwise the system decides. */
+  html[data-theme="dark"] {
+    --green: #5FB584;
+    --green-2: #5FB584;
+    --green-dark: #7CC79B;
+    --ink: #E6EEE8;
+    --body: #AEB8B0;
+    --caption: #9AAAA0;
+    --line: #2E3B32;
+    --paper: #1B231D;
+    --white: #131A15;
+    --warn: #D9A55C;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) {
+    --green: #5FB584;
+    --green-2: #5FB584;
+    --green-dark: #7CC79B;
+    --ink: #E6EEE8;
+    --body: #AEB8B0;
+    --caption: #9AAAA0;
+    --line: #2E3B32;
+    --paper: #1B231D;
+    --white: #131A15;
+    --warn: #D9A55C;
+    color-scheme: dark;
+    }
+  }
+  .theme-toggle {
+    background: none; border: none; cursor: pointer; padding: 0.3rem;
+    border-radius: 8px; color: var(--caption); display: inline-flex;
+    align-items: center;
+  }
+  .theme-toggle:hover { color: var(--green); background: var(--paper); }
+  .theme-toggle svg { width: 18px; height: 18px; display: block; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--body);
+    background: var(--white);
+    line-height: 1.65;
+    font-size: 1.0625rem;
+  }
+  .wrap { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
+  a { color: var(--green); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  header.site {
+    border-bottom: 1px solid var(--line);
+    background: var(--white);
+  }
+  .nav {
+    max-width: 60rem; margin: 0 auto; padding: 0.85rem 1.25rem;
+    display: flex; align-items: center; gap: 1.5rem;
+  }
+  .brand { display: flex; align-items: center; gap: 0.55rem; font-weight: 650; color: var(--ink); font-size: 1.05rem; }
+  .brand img { width: 26px; height: 26px; }
+  .brand-green { color: var(--green); font-weight: 650; }
+  .nav-links { display: flex; gap: 1.25rem; margin-left: auto; font-size: 0.95rem; }
+  .nav-links a { color: var(--body); }
+  .nav .btn { margin-left: 0.25rem; }
+
+  .btn {
+    display: inline-block; background: var(--green); color: var(--white);
+    padding: 0.7rem 1.35rem; border-radius: 10px; font-weight: 600;
+    font-size: 1rem; border: none; cursor: pointer;
+  }
+  .btn:hover { background: var(--green-dark); text-decoration: none; }
+  .btn.small { padding: 0.45rem 0.95rem; font-size: 0.9rem; }
+  .btn.ghost {
+    background: var(--white); color: var(--green); border: 1.5px solid var(--green);
+  }
+  .btn.ghost:hover { background: var(--paper); }
+
+  .kicker {
+    color: var(--caption); font-size: 0.8rem; font-weight: 650;
+    letter-spacing: 0.09em; text-transform: uppercase; margin-bottom: 0.75rem;
+  }
+  h1 {
+    color: var(--ink); font-size: 2.7rem; line-height: 1.12;
+    letter-spacing: -0.02em; font-weight: 750; margin-bottom: 1.1rem;
+  }
+  h2 {
+    color: var(--ink); font-size: 1.7rem; line-height: 1.25;
+    letter-spacing: -0.01em; font-weight: 700; margin-bottom: 0.9rem;
+  }
+  h3 { color: var(--ink); font-size: 1.1rem; font-weight: 650; margin-bottom: 0.4rem; }
+  section { padding: 4.25rem 0; }
+  section + section { border-top: 1px solid var(--line); }
+  p + p { margin-top: 1rem; }
+  .lede { font-size: 1.2rem; }
+  .caption { color: var(--caption); font-size: 0.9rem; }
+
+  .hero { padding: 5rem 0 4.5rem; }
+  .hero .actions { display: flex; gap: 0.8rem; flex-wrap: wrap; margin: 1.75rem 0 0.9rem; }
+
+  table.flow {
+    width: 100%; border-collapse: collapse; margin-top: 1.5rem;
+    font-size: 0.98rem;
+  }
+  table.flow th, table.flow td {
+    text-align: left; padding: 0.8rem 1rem; border: 1px solid var(--line);
+    vertical-align: top;
+  }
+  table.flow th {
+    background: var(--paper); color: var(--ink); font-weight: 650;
+    white-space: nowrap; width: 9.5rem;
+  }
+  .table-scroll { overflow-x: auto; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin-top: 1.5rem; }
+  .card {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+    padding: 1.35rem 1.4rem; font-size: 0.96rem;
+  }
+  .card ul { margin: 0.6rem 0 0 1.1rem; }
+  .card li { margin-bottom: 0.35rem; }
+
+  footer.site {
+    border-top: 1px solid var(--line); padding: 2.5rem 0 3rem;
+    font-size: 0.9rem; color: var(--caption);
+  }
+  footer.site .wrap { display: flex; flex-direction: column; gap: 0.6rem; }
+  footer.site .brand { font-size: 0.95rem; }
+  footer.site img { width: 20px; height: 20px; }
+
+  @media (max-width: 640px) {
+    h1 { font-size: 2.1rem; }
+    h2 { font-size: 1.45rem; }
+    .nav-links { display: none; }
+    .cols { grid-template-columns: 1fr; }
+    section { padding: 3.25rem 0; }
+    .hero { padding: 3.5rem 0 3.25rem; }
+  }
+</style>
+<style>
+  table.vs { font-size: 0.93rem; }
+  table.vs th { white-space: normal; }
+  table.vs thead th { width: auto; }
+  ul.plain { padding-left: 1.2rem; margin-top: 0.8rem; }
+  ul.plain li { margin: 0.45rem 0; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <nav class="nav">
+    <a class="brand" href="index.html"><img src="assets/icon.png" alt=""><span>Aloe&nbsp;<span class="brand-green">Scribe</span></span></a>
+    <div class="nav-links">
+      <a href="index.html#walk">How it works</a>
+      <a href="index.html#data">Your data</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="security.html">Security</a>
+      <a href="mailto:feedback@aloescribe.ai?subject=Aloe%20Scribe">Contact</a>
+    </div>
+    <a class="btn small" href="index.html#download">Download</a>
+    <button id="themeToggle" class="theme-toggle" aria-label="Switch between light and dark" title="Light or dark"></button>
+</nav>
+</header>
+
+<main>
+<section class="hero" style="padding-bottom: 2.5rem;">
+  <div class="wrap">
+    <p class="kicker">Comparison</p>
+    <h1>Aloe Scribe vs Yogurt</h1>
+    <p class="lede">Yogurt and Aloe Scribe both record your calls with no bot and transcribe them on your own computer, on Mac and Windows. Yogurt is free and open source, and it keeps your meetings inside its own app. Aloe Scribe writes each call into the notes folder you already use, then files it, links the people on it, puts its action items on one board and makes the whole folder searchable by meaning.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>A strong free recorder, and a notes system</h2>
+    <p><a href="https://yogurt.so">Yogurt</a> is made by Frigade, a Y Combinator company, under the MIT license, with more than 5,000 stars on GitHub and new releases most days. It transcribes with NVIDIA Parakeet or Whisper and writes summaries with a Gemma 4, gpt-oss or Qwen3 model it picks for your computer. Ask answers questions across one meeting, a folder or all of them, with links to the source. It also types what you say into any app, handles 99 languages, runs on Linux and has an iPhone app in beta. Your meetings live in Yogurt's own data folder. You can save a copy of each one to a folder or bring them into Obsidian with Yogurt's plugin, which rewrites the note's text when the meeting changes in Yogurt. For a free, private recorder, Yogurt is hard to beat.</p>
+    <p>Aloe Scribe is built for the work after the call. The Markdown file in your folder is the meeting itself, not a copy exported from an app. It can be an Obsidian vault, a OneDrive or SharePoint folder, or any folder of notes. When the call ends, Aloe Scribe writes the Summary, Decisions, Action items and Open questions, tags the call from your team's tag list, and files it under its client or as internal. In a folder set up with Clients, Contacts and action item folders, it makes a contact note for each new person and a task with an owner for each action item, on one board across all your meetings. A call it isn't sure about waits in Needs filing for you to decide. Ask notes and the built-in MCP server search everything in the folder by words and by meaning, Markdown notes along with Word, PDF and text files, including what you wrote before you installed Aloe Scribe.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>At a glance</h2>
+    <div class="table-scroll">
+    <table class="flow vs">
+      <thead>
+        <tr><th></th><th>Aloe Scribe</th><th>Yogurt</th></tr>
+      </thead>
+      <tr>
+        <th>Where your notes live</th>
+        <td>Plain Markdown files in the folder you choose, written there as each call ends. Client, attendees, speakers and tags sit in the header, with linked names for Obsidian.</td>
+        <td>In Yogurt's data folder on your computer. Copy or export a meeting as Markdown, save a copy of each meeting to a folder, or import into Obsidian with its plugin.</td>
+      </tr>
+      <tr>
+        <th>Filing</th>
+        <td>Files each call under its client or as internal, tags it, links the people on it and asks about any call it isn't sure of.</td>
+        <td>Folders you create and move meetings into. Ask, or an AI app you allow to make changes, moves a meeting when you tell it to.</td>
+      </tr>
+      <tr>
+        <th>Action items</th>
+        <td>In every summary, then gathered as tasks with owners on one board across meetings in Notebook.</td>
+        <td>In each meeting's summary. No board across meetings is listed on Yogurt's pages.</td>
+      </tr>
+      <tr>
+        <th>Search and questions</th>
+        <td>Ask notes searches every note in the folder by words and meaning, plus Word, PDF and text files, with numbered quotes. That includes notes from before Aloe Scribe.</td>
+        <td>Ask answers across one meeting, a folder or all meetings, with links to the source. Search by folder, title, notes or transcript.</td>
+      </tr>
+      <tr>
+        <th>Your AI apps</th>
+        <td>A local MCP server with five read-only tools that search the whole notes folder.</td>
+        <td>A local MCP server that reads meetings, notes and transcripts. A second switch lets apps file, rename and record.</td>
+      </tr>
+      <tr>
+        <th>Past meetings</th>
+        <td>Imports transcripts and notes from Otter, Teams, Zoom, Granola, Fireflies or Google Meet.</td>
+        <td>Imports from Granola, audio files (MP3, M4A, WAV) and Yogurt backups.</td>
+      </tr>
+      <tr>
+        <th>Where the AI runs</th>
+        <td>On your computer. The models ship with the app, sized to your computer's memory.</td>
+        <td>On your computer by default. You can hand summaries and answers to Claude Code, Codex, Ollama, LM Studio or another server in Settings.</td>
+      </tr>
+      <tr>
+        <th>Languages</th>
+        <td>Parakeet hears 25 European languages on its own. Summaries are written in English.</td>
+        <td>99 languages, with an Auto setting for calls where people switch languages. Summaries follow the meeting's language.</td>
+      </tr>
+      <tr>
+        <th>Price</th>
+        <td>Free to download, with every feature for the first 10 meetings and no credit card. After that, a license keeps it recording, and without one you can still open, search and edit your notes. The founding price is $29.99 once, moving to $49.99 in 2027, with a year of updates. One license covers Mac and Windows. No account.</td>
+        <td>Free, with no account and no subscription.</td>
+      </tr>
+      <tr>
+        <th>Platforms</th>
+        <td>Mac (Apple Silicon, macOS 13+) and Windows 10 or 11 (64-bit).</td>
+        <td>Mac (Apple Silicon, macOS 14.4+), Windows 10 or 11 (64-bit) and Linux. iPhone and Apple Watch in beta.</td>
+      </tr>
+      <tr>
+        <th>Source code</th>
+        <td>Closed source.</td>
+        <td>Open source under MIT.</td>
+      </tr>
+    </table>
+    </div>
+    <p class="caption" style="margin-top:0.9rem">Yogurt details checked December 21, 2026 on <a href="https://yogurt.so">yogurt.so</a>, its <a href="https://github.com/FrigadeHQ/yogurt">GitHub README</a> and its help pages. Yogurt ships updates most days, so tell us if something is out of date.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Choose Yogurt if</h2>
+    <ul class="plain">
+      <li>You want it free and open source, with code you can read and change.</li>
+      <li>You run Linux, or want meetings on your iPhone.</li>
+      <li>You want dictation into any app from the same tool.</li>
+      <li>Your calls are in languages beyond Europe's, or switch languages partway through.</li>
+      <li>You are happy to keep meetings in the app and sort them into folders yourself.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Choose Aloe Scribe if</h2>
+    <ul class="plain">
+      <li>Your notes already live in a folder, an Obsidian vault, or OneDrive or SharePoint, and you want each call written there as a note you own.</li>
+      <li>You want calls filed under their client, tagged and linked to the people on them without sorting them by hand.</li>
+      <li>You want every action item on one board, with an owner, across all your meetings.</li>
+      <li>You want Ask notes and your AI apps to search everything in the folder, Word and PDF files included, not only the meetings.</li>
+      <li>You are bringing a history from Otter, Teams, Zoom, Fireflies or Meet.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Try it on your next meeting</h2>
+    <p>Aloe Scribe is free to download, with no account to create and no credit card, and every feature works for your first 10 meetings. Point it at the notes folder you use today, run it next to Yogurt for a week of meetings, and keep whichever notes you would rather have.</p>
+    <div class="hero" style="padding: 1.25rem 0 0;">
+      <div class="actions" style="display:flex; gap:0.8rem; flex-wrap:wrap;">
+        <a class="btn" href="index.html#download">Download the free trial</a>
+        <a class="btn ghost" href="index.html#walk">See how it works</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="brand"><img src="assets/icon.png" alt=""><span>Aloe&nbsp;<span class="brand-green">Scribe</span></span></p>
+    <p>The private meeting notepad. Your audio never leaves the machine.</p>
+    <p><a href="index.html">Home</a> · <a href="security.html">Security and privacy</a> · <a href="recording-laws.html">Recording laws</a> · <a href="vs-granola.html">vs Granola</a> · <a href="vs-otter.html">Aloe Scribe vs Otter</a> · <a href="vs-macwhisper.html">vs MacWhisper</a> · <a href="vs-superwhisper.html">vs superwhisper</a> · <a href="vs-meetily.html">vs Meetily</a> · <a href="vs-yogurt.html">vs Yogurt</a> · <a href="windows-meeting-notes.html">For Windows</a> · <a href="obsidian-meeting-notes.html">For Obsidian</a> · <a href="ai-meeting-notes-mcp.html">For your AI</a> · <a href="index.html#pricing">Pricing</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">License terms</a> · <a href="refunds.html">Refunds</a> · <a href="mailto:feedback@aloescribe.ai?subject=Aloe%20Scribe">Contact us</a></p>
+      <p class="caption">&copy; 2026 Aloe Scribe LLC · 1630 Welton St PMB 70154, Denver, CO 80202 · License and refund help at <a href="mailto:support@aloescribe.ai">support@aloescribe.ai</a></p>
+      <p class="caption">Site analytics are cookieless page counts by <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a>. No cookies, no fingerprinting, no personal data. The app never phones home. It only goes online when you ask it to, for setup and updates.</p>
+  </div></footer>
+
+<script data-goatcounter="https://aloescribe.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function () {
+  var btn = document.getElementById("themeToggle");
+  if (!btn) return;
+  var SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19"/></svg>';
+  var MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>';
+  function effective() {
+    var t = document.documentElement.getAttribute("data-theme");
+    if (t) return t;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function paint() { btn.innerHTML = effective() === "dark" ? SUN : MOON; }
+  btn.addEventListener("click", function () {
+    var next = effective() === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("aloe-theme", next); } catch (e) {}
+    paint();
+  });
+  try {
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paint);
+  } catch (e) {}
+  paint();
+})();
+</script>
+</body>
+</html>
