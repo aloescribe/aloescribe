@@ -1,9 +1,9 @@
 {
   "windows": {
-    "version": "1.4.14",
-    "url": "https://github.com/aloescribe/aloescribe/releases/download/windows-v1.4.14/AloeScribeSetup-update.exe",
-    "download": "https://github.com/aloescribe/aloescribe/releases/download/windows-v1.4.14/AloeScribeSetup.exe",
-    "sha256": "6f91332d75c5eca2d3059cab59cdec1d444430cc1163ccab63729d8f6ece2dbe"
+    "version": "1.4.15",
+    "url": "https://github.com/aloescribe/aloescribe/releases/download/windows-v1.4.15/AloeScribeSetup-update.exe",
+    "download": "https://github.com/aloescribe/aloescribe/releases/download/windows-v1.4.15/AloeScribeSetup.exe",
+    "sha256": "ef6c260ed675b85818b01ff8ab444f3071bf14c2480b27b61a370d30e9448ab9"
   },
   "mac": {
     "version": "1.4.15",
